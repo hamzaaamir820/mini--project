@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #74ebd5, #9face6);
+        }
+        
+        h1.main-title {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+        
+        .container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .project {
+            background: #ffffff;
+            width: 300px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .project:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+        
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background-color: #4a69bd;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background-color: #1e3799;
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        .counter-box {
+            font-size: 40px;
+            background: #f1f2f6;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            color: #2f3542;
+        }
+        
+        .checkbox {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #2d3436;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1 class="main-title">3 Mini JavaScript Projects</h1>
+
+    <div class="container">
+
+        <!-- Counter -->
+        <div class="project">
+            <h2>Counter</h2>
+            <div class="counter-box center" id="count">0</div>
+            <div class="center">
+                <button onclick="increase()">+</button>
+                <button onclick="decrease()">-</button>
+                <button onclick="reset()">Reset</button>
+            </div>
+        </div>
+
+        <!-- Show Password -->
+        <div class="project">
+            <h2>Login</h2>
+            <input type="password" id="password" placeholder="Enter password">
+            <div class="checkbox">
+                <input type="checkbox" onclick="showPassword()"> Show Password
+            </div>
+        </div>
+
+        <!-- Number Checker -->
+        <div class="project">
+            <h2>Number Checker</h2>
+            <input type="number" id="num" placeholder="Enter number">
+            <div class="center">
+                <button onclick="checkNumber()">Check</button>
+            </div>
+            <p id="result"></p>
+        </div>
+
+    </div>
+
+    <script>
+        /* Counter */
+        let count = 0;
+
+        function increase() {
+            count++;
+            document.getElementById("count").innerText = count;
+        }
+
+        function decrease() {
+            count--;
+            document.getElementById("count").innerText = count;
+        }
+
+        function reset() {
+            count = 0;
+            document.getElementById("count").innerText = count;
+        }
+
+        /* Show Password */
+        function showPassword() {
+            let pass = document.getElementById("password");
+            pass.type = pass.type === "password" ? "text" : "password";
+        }
+
+        /* Odd Even Prime */
+        function checkNumber() {
+            let n = document.getElementById("num").value;
+            let result = "";
+
+            if (n % 2 === 0) {
+                result += "Even Number<br>";
+            } else {
+                result += "Odd Number<br>";
+            }
+
+            let prime = true;
+
+            if (n <= 1) {
+                prime = false;
+            } else {
+                for (let i = 2; i < n; i++) {
+                    if (n % i === 0) {
+                        prime = false;
+                        break;
+                    }
+                }
+            }
+
+            result += prime ? "Prime Number" : "Not Prime Number";
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+
+</body>
+
+</html>
